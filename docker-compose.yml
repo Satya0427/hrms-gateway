@@ -1,0 +1,91 @@
+version: '3.8'
+
+services:
+  # HRMS API Gateway
+  gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - ACCESS_TOKEN_SECRET=development_access_secret_2024
+      - REFRESH_TOKEN_SECRET=development_refresh_secret_2024
+      - MS_AUTH_URL=http://auth:3001
+      - MS_USER_URL=http://user:3002
+      - MS_HR_URL=http://hr:3003
+      - MS_ATTENDANCE_URL=http://attendance:3004
+      - MS_PAYROLL_URL=http://payroll:3005
+      - CORS_ORIGINS=http://localhost:4201,http://localhost:3000
+    depends_on:
+      - auth
+      - user
+      - hr
+      - attendance
+      - payroll
+    networks:
+      - hrms-network
+    volumes:
+      - ./logs:/app/logs
+    restart: unless-stopped
+
+  # Auth Microservice (Placeholder - implement your own)
+  auth:
+    image: node:18-alpine
+    working_dir: /app
+    command: node -e "console.log('Auth service running'); require('http').createServer((req, res) => { res.writeHead(200); res.end('Auth Service'); }).listen(3001);"
+    ports:
+      - "3001:3001"
+    networks:
+      - hrms-network
+    restart: unless-stopped
+
+  # User Microservice (Placeholder - implement your own)
+  user:
+    image: node:18-alpine
+    working_dir: /app
+    command: node -e "console.log('User service running'); require('http').createServer((req, res) => { res.writeHead(200); res.end('User Service'); }).listen(3002);"
+    ports:
+      - "3002:3002"
+    networks:
+      - hrms-network
+    restart: unless-stopped
+
+  # HR Microservice (Placeholder - implement your own)
+  hr:
+    image: node:18-alpine
+    working_dir: /app
+    command: node -e "console.log('HR service running'); require('http').createServer((req, res) => { res.writeHead(200); res.end('HR Service'); }).listen(3003);"
+    ports:
+      - "3003:3003"
+    networks:
+      - hrms-network
+    restart: unless-stopped
+
+  # Attendance Microservice (Placeholder - implement your own)
+  attendance:
+    image: node:18-alpine
+    working_dir: /app
+    command: node -e "console.log('Attendance service running'); require('http').createServer((req, res) => { res.writeHead(200); res.end('Attendance Service'); }).listen(3004);"
+    ports:
+      - "3004:3004"
+    networks:
+      - hrms-network
+    restart: unless-stopped
+
+  # Payroll Microservice (Placeholder - implement your own)
+  payroll:
+    image: node:18-alpine
+    working_dir: /app
+    command: node -e "console.log('Payroll service running'); require('http').createServer((req, res) => { res.writeHead(200); res.end('Payroll Service'); }).listen(3005);"
+    ports:
+      - "3005:3005"
+    networks:
+      - hrms-network
+    restart: unless-stopped
+
+networks:
+  hrms-network:
+    driver: bridge

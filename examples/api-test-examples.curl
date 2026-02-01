@@ -1,0 +1,125 @@
+/**
+ * Testing the HRMS API Gateway
+ * 
+ * Use these curl commands or import into Postman/Insomnia
+ */
+
+// ==========================================
+// 1. HEALTH CHECK
+// ==========================================
+
+// Health check
+curl -X GET http://localhost:3000/api/gateway/health
+
+// ==========================================
+// 2. AUTHENTICATION ENDPOINTS (No token required)
+// ==========================================
+
+// Login
+curl -X POST http://localhost:3000/api/gateway/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "user@example.com",
+    "password": "password123"
+  }'
+
+// Register
+curl -X POST http://localhost:3000/api/gateway/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "newuser@example.com",
+    "password": "password123",
+    "name": "New User"
+  }'
+
+// Refresh Token
+curl -X POST http://localhost:3000/api/gateway/auth/refresh-token \
+  -H "Content-Type: application/json" \
+  -d '{
+    "refreshToken": "your_refresh_token_here"
+  }'
+
+// Logout
+curl -X POST http://localhost:3000/api/gateway/auth/logout \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer your_access_token_here"
+
+// ==========================================
+// 3. USER ENDPOINTS (Token required)
+// ==========================================
+
+// Get all users
+curl -X GET http://localhost:3000/api/gateway/users \
+  -H "Authorization: Bearer your_access_token_here"
+
+// Get user by ID
+curl -X GET http://localhost:3000/api/gateway/users/123 \
+  -H "Authorization: Bearer your_access_token_here"
+
+// Update user
+curl -X PUT http://localhost:3000/api/gateway/users/123 \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer your_access_token_here" \
+  -d '{
+    "name": "Updated Name",
+    "email": "updated@example.com"
+  }'
+
+// Delete user
+curl -X DELETE http://localhost:3000/api/gateway/users/123 \
+  -H "Authorization: Bearer your_access_token_here"
+
+// ==========================================
+// 4. HR ENDPOINTS (Token required)
+// ==========================================
+
+// Get all employees
+curl -X GET http://localhost:3000/api/gateway/hr/employees \
+  -H "Authorization: Bearer your_access_token_here"
+
+// ==========================================
+// 5. ATTENDANCE ENDPOINTS (Token required)
+// ==========================================
+
+// Get attendance records
+curl -X GET http://localhost:3000/api/gateway/attendance \
+  -H "Authorization: Bearer your_access_token_here"
+
+// Check in
+curl -X POST http://localhost:3000/api/gateway/attendance/checkin \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer your_access_token_here" \
+  -d '{
+    "timestamp": "2024-02-01T09:00:00Z"
+  }'
+
+// Check out
+curl -X POST http://localhost:3000/api/gateway/attendance/checkout \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer your_access_token_here" \
+  -d '{
+    "timestamp": "2024-02-01T18:00:00Z"
+  }'
+
+// ==========================================
+// 6. PAYROLL ENDPOINTS (Token required)
+// ==========================================
+
+// Get salary information
+curl -X GET http://localhost:3000/api/gateway/payroll/salary \
+  -H "Authorization: Bearer your_access_token_here"
+
+// Get payslip
+curl -X GET http://localhost:3000/api/gateway/payroll/payslip/123 \
+  -H "Authorization: Bearer your_access_token_here"
+
+// ==========================================
+// NOTES
+// ==========================================
+/*
+1. Replace "your_access_token_here" with actual JWT token from login
+2. Make sure all microservices are running on their respective ports
+3. Update the BASE_URL (http://localhost:3000) if gateway is on different host
+4. For protected endpoints, always include the Authorization header
+5. Token format: "Bearer <token>"
+*/
